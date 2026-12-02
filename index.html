@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Artilya</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- фон со звёздами -->
+  <canvas id="stars"></canvas>
+
+  <!-- музыка -->
+  <audio id="bgMusic">
+    <source src="Two Door Cinema Club - Undercover Martyn (mp3cut.net).mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- ЭКРАН ВХОДА (запускает музыку) -->
+  <div id="enterScreen" class="enter-screen">
+    <p>click to enter...</p>
+  </div>
+
+  <!-- кнопка музыки (появится после входа) -->
+  <button id="musicBtn" class="music-btn hidden" title="Two Door Cinema Club — Undercover Martyn">🔇</button>
+
+  <!-- карточка (скрыта до клика) -->
+  <main class="profile hidden" id="profileCard">
+
+    <div class="avatar-wrap">
+      <img class="avatar" src="C:\Users\Artilya\Desktop\Превью\photo_2026-11-01_16-19-09.jpg" alt="avatar">
+      <span class="status-dot"></span>
+    </div>
+
+    <h1 class="nick">Artilya</h1>
+
+    <p class="bio">
+      I'm studying to become a nuclear engineer. I love co-op games
+    </p>
+
+    <div class="badges">
+      <span class="badge">🌍 Moscow</span>
+      <span class="badge">🎂 17 лет</span>
+      <span class="badge">🕒 Online 16:00–24:00 MSK</span>
+    </div>
+
+    <!-- ССЫЛКИ -->
+    <div class="links">
+      <!-- ⬅️ ЗАМЕНИ твой_ник на свой Telegram -->
+      <a href="https://t.me/Artilya2009" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://steamcommunity.com/profiles/76561199473811185/" target="_blank" rel="noopener">Steam</a>
+      <a href="https://discord.com/users/872774259007684628" target="_blank" rel="noopener">Discord</a>
+    </div>
+
+    <!-- название трека -->
+    <p class="track">🎵 Two Door Cinema Club — Undercover Martyn</p>
+
+    <!-- низ карточки -->
+    <div class="footer">
+      <span class="location">[RU] Moscow</span>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
