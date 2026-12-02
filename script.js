@@ -82,3 +82,13 @@ function drawStars() {
   requestAnimationFrame(drawStars);
 }
 drawStars();
+// ================= ОСТАНОВКА МУЗЫКИ ПРИ УХОДЕ С САЙТА =================
+document.addEventListener('visibilitychange', () => {
+  // Если вкладка скрыта (ушли с сайта) и музыка играет
+  if (document.hidden && playing) {
+    music.pause();
+    musicBtn.textContent = '🔇';
+    musicBtn.classList.remove('playing');
+    playing = false;
+  }
+});
