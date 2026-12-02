@@ -1,9 +1,9 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
-  --accent: #b06cff;
-  --bg: #07070d;
-  --card: rgba(18, 18, 28, 0.65);
+  --accent: #b06cff;      /* Фиолетовый акцент */
+  --bg: #07070d;          /* Тёмный фон */
+  --card: rgba(18, 18, 28, 0.4); /* Полупрозрачный фон карточки (40%) */
   --text: #e8e8f0;
   --muted: #8a8a9a;
 }
@@ -20,11 +20,13 @@ body {
   position: relative;
 }
 
-/* фон-градиент */
-body::before, body::after {
+/* ---- Фон: плавающие градиентные пятна ---- */
+body::before,
+body::after {
   content: '';
   position: fixed;
-  width: 60vmax; height: 60vmax;
+  width: 60vmax;
+  height: 60vmax;
   border-radius: 50%;
   filter: blur(130px);
   opacity: 0.35;
@@ -39,10 +41,46 @@ body::after  { background: #3b6cff; bottom: -20%; right: -10%; animation-delay: 
   50%      { transform: translate(40px, -40px) scale(1.15); }
 }
 
-/* звёзды */
-#stars { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+/* ---- Звёзды на фоне ---- */
+#stars {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
 
-/* ЭКРАН ВХОДА */
+/* ---- Кнопка музыки ---- */
+.music-btn {
+  position: fixed;
+  top: 20px; right: 20px;
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: var(--card);
+  backdrop-filter: blur(10px);
+  color: var(--text);
+  font-size: 20px;
+  cursor: pointer;
+  z-index: 10;
+  transition: transform 0.2s, box-shadow 0.2s, opacity 0.4s;
+}
+.music-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px var(--accent);
+}
+.music-btn.playing {
+  animation: pulse 1.5s infinite;
+}
+.music-btn.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(176,108,255,0.5); }
+  50%      { box-shadow: 0 0 0 10px rgba(176,108,255,0); }
+}
+
+/* ---- Экран входа (click to enter) ---- */
 .enter-screen {
   position: fixed;
   inset: 0;
@@ -51,7 +89,7 @@ body::after  { background: #3b6cff; bottom: -20%; right: -10%; animation-delay: 
   justify-content: center;
   background: var(--bg);
   cursor: pointer;
-  z-index: 10;
+  z-index: 20;
   transition: opacity 0.6s ease;
 }
 .enter-screen p {
@@ -60,64 +98,48 @@ body::after  { background: #3b6cff; bottom: -20%; right: -10%; animation-delay: 
   letter-spacing: 2px;
   animation: blink 1.6s infinite;
 }
-.enter-screen.hide { opacity: 0; pointer-events: none; }
-
+.enter-screen.hide {
+  opacity: 0;
+  pointer-events: none;
+}
 @keyframes blink {
   0%, 100% { opacity: 0.3; }
   50%      { opacity: 1; }
 }
 
-/* кнопка музыки */
-.music-btn {
-  position: fixed; top: 20px; right: 20px;
-  width: 48px; height: 48px;
-  border-radius: 50%;
-  border: 1px solid rgba(255,255,255,0.15);
+/* ---- Карточка профиля (прозрачное стекло) ---- */
+.profile {
   background: var(--card);
-  backdrop-filter: blur(10px);
-  color: var(--text);
-  font-size: 20px; cursor: pointer; z-index: 5;
-  transition: transform 0.2s, box-shadow 0.2s, opacity 0.4s;
-}
-.music-btn:hover { transform: scale(1.1); box-shadow: 0 0 20px var(--accent); }
-.music-btn.playing { animation: pulse 1.5s infinite; }
-.music-btn.hidden { opacity: 0; pointer-events: none; }
-
-@keyframes pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(176,108,255,0.5); }
-  50%      { box-shadow: 0 0 0 10px rgba(176,108,255,0); }
-}
-
-
-  background: rgba(18, 18, 28, 0.15); 
-  
-  /* Убираем размытие, чтобы звезды были четкими (или поставь 2px для легкого эффекта) */
-  backdrop-filter: blur(0px); 
-  
-  /* Рамка становится более прозрачной и тонкой */
-  border: 1px solid rgba(255, 255, 255, 0.2); 
-  
-  /* Тень делаем мягче, чтобы она не скрывала звезды */
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3); 
-  
+  backdrop-filter: blur(8px); /* Легкое размытие, чтобы текст читался, но звезды было видно */
+  border: 1px solid rgba(255, 255, 255, 0.1); /* Тонкая стеклянная рамка */
   border-radius: 24px;
   padding: 40px 32px;
-  max-width: 440px; width: 90%;
+  max-width: 440px;
+  width: 90%;
   text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
   transition: opacity 0.5s ease, transform 0.5s ease;
   position: relative;
-  z-index: 2;
+  z-index: 5;
 }
+
+/* Анимация появления карточки */
 .profile.hidden {
   opacity: 0;
   transform: translateY(20px);
   pointer-events: none;
 }
 
-.avatar-wrap { position: relative; display: inline-block; margin-bottom: 16px; }
+/* ---- Аватарка ---- */
+.avatar-wrap {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 16px;
+}
 .avatar {
   width: 120px; height: 120px;
-  border-radius: 50%; object-fit: cover;
+  border-radius: 50%;
+  object-fit: cover;
   border: 3px solid var(--accent);
   box-shadow: 0 0 25px var(--accent);
   animation: float-avatar 4s ease-in-out infinite;
@@ -127,42 +149,93 @@ body::after  { background: #3b6cff; bottom: -20%; right: -10%; animation-delay: 
   50%      { transform: translateY(-8px); }
 }
 .status-dot {
-  position: absolute; bottom: 6px; right: 6px;
+  position: absolute;
+  bottom: 6px; right: 6px;
   width: 18px; height: 18px;
-  border-radius: 50%; background: #3ddc84;
+  border-radius: 50%;
+  background: #3ddc84;
   border: 3px solid var(--bg);
   box-shadow: 0 0 10px #3ddc84;
 }
 
-.nick { font-size: 26px; margin-bottom: 16px; letter-spacing: 1px; }
-.bio { color: var(--muted); line-height: 1.6; font-size: 15px; margin-bottom: 20px; }
+/* ---- Текст ---- */
+.nick {
+  font-size: 26px;
+  margin-bottom: 16px;
+  letter-spacing: 1px;
+  color: #fff;
+}
+.bio {
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: 15px;
+  margin-bottom: 20px;
+}
 
-.badges { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 22px; }
+/* ---- Бейджи (Moscow, 17 лет и т.д.) ---- */
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 22px;
+}
 .badge {
   background: rgba(255,255,255,0.06);
   border: 1px solid rgba(255,255,255,0.1);
-  padding: 6px 12px; border-radius: 999px;
-  font-size: 12px; color: var(--muted);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--muted);
 }
 
-.links { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+/* ---- Кнопки-ссылки ---- */
+.links {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
 .links a {
-  text-decoration: none; color: #fff;
+  text-decoration: none;
+  color: #fff;
   background: linear-gradient(135deg, var(--accent), #3b6cff);
-  padding: 10px 18px; border-radius: 12px;
-  font-weight: 600; font-size: 14px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 14px;
   transition: transform 0.2s, box-shadow 0.2s;
   display: inline-block;
 }
-.links a:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 8px 24px var(--accent); }
-.links a:active { transform: scale(0.97); }
+.links a:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 8px 24px var(--accent);
+}
+.links a:active {
+  transform: scale(0.97);
+}
 
-.track { margin-top: 16px; font-size: 12px; color: var(--muted); opacity: 0.75; }
+/* ---- Название трека ---- */
+.track {
+  margin-top: 16px;
+  font-size: 12px;
+  color: var(--muted);
+  opacity: 0.75;
+}
 
+/* ---- Нижняя часть (RU Moscow) ---- */
 .footer {
-  display: flex; justify-content: space-between; align-items: center;
-  margin-top: 24px; padding-top: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 24px;
+  padding-top: 16px;
   border-top: 1px solid rgba(255,255,255,0.08);
   font-size: 12px;
 }
-.location { color: var(--accent); letter-spacing: 2px; font-weight: 600; opacity: 0.85; }
+.location {
+  color: var(--accent);
+  letter-spacing: 2px;
+  font-weight: 600;
+  opacity: 0.85;
+}
