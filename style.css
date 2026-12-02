@@ -9,7 +9,7 @@
 
 body {
   min-height: 100vh;
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-family: 'Inter', system-ui, sans-serif;
   background: var(--bg);
   color: var(--text);
   display: flex;
@@ -17,26 +17,34 @@ body {
   justify-content: center;
   overflow: hidden;
   position: relative;
-  letter-spacing: -0.01em;
 }
 
-/* Мягкий фон без ярких пятен */
+/* Эффект пленочного шума */
+.noise {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.04;
+}
+
 body::before, body::after {
   content: '';
   position: fixed;
   width: 80vmax; height: 80vmax;
   border-radius: 50%;
-  filter: blur(180px);
+  filter: blur(150px);
   opacity: 0.15;
   z-index: -1;
-  animation: float 25s ease-in-out infinite alternate;
+  animation: float 20s ease-in-out infinite alternate;
 }
-body::before { background: var(--accent); top: -40%; left: -20%; }
-body::after  { background: #2563eb; bottom: -40%; right: -20%; animation-delay: -12s; }
+body::before { background: var(--accent); top: -30%; left: -10%; }
+body::after  { background: #2563eb; bottom: -30%; right: -10%; animation-delay: -10s; }
 
 @keyframes float {
   0% { transform: translate(0, 0) scale(1); }
-  100% { transform: translate(40px, -40px) scale(1.05); }
+  100% { transform: translate(50px, -50px) scale(1.1); }
 }
 
 #stars { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
@@ -46,103 +54,120 @@ body::after  { background: #2563eb; bottom: -40%; right: -20%; animation-delay: 
   position: fixed; inset: 0;
   display: flex; align-items: center; justify-content: center;
   background: var(--bg); cursor: pointer; z-index: 20;
-  transition: opacity 0.6s ease;
+  transition: opacity 0.4s;
 }
 .enter-screen p {
-  color: var(--muted); font-size: 13px; font-weight: 500;
-  letter-spacing: 3px; text-transform: uppercase;
-  animation: blink 2s infinite;
+  color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 13px;
+  letter-spacing: 2px; text-transform: uppercase;
+  display: flex; align-items: center; gap: 8px;
+}
+.blink-dot {
+  width: 6px; height: 6px; background: var(--accent); border-radius: 50%;
+  animation: blink 1s infinite alternate;
 }
 .enter-screen.hide { opacity: 0; pointer-events: none; }
-@keyframes blink { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+@keyframes blink { 0% { opacity: 0.2; } 100% { opacity: 1; } }
 
-/* Карточка профиля */
+/* Карточка: сделали углы менее идеальными, добавили жесткую тень */
 .profile {
-  background: rgba(15, 15, 20, 0.4);
-  backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: 12px; /* Более строгие углы */
-  padding: 40px 32px;
-  max-width: 400px; width: 90%;
-  text-align: center;
-  box-shadow: inset 0 0 20px rgba(255,255,255,0.01), 0 20px 40px rgba(0, 0, 0, 0.5);
+  background: rgba(15, 15, 20, 0.5);
+  backdrop-filter: blur(12px);
+  /* Асимметричные отступы */
+  padding: 32px 28px 24px 28px;
+  max-width: 420px; width: 90%;
+  border-left: 2px solid rgba(255,255,255,0.1);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  /* Скошенные углы вместо идеального радиуса */
+  border-radius: 4px 16px 4px 16px; 
+  box-shadow: 10px 10px 30px rgba(0,0,0,0.6);
   transition: opacity 0.5s ease, transform 0.5s ease;
   position: relative; z-index: 5;
+  text-align: left; /* Выравнивание по левому краю, а не по центру! */
 }
 .profile.hidden { opacity: 0; transform: translateY(15px); pointer-events: none; }
 
-/* Аватарка */
-.avatar-wrap { position: relative; display: inline-block; margin-bottom: 20px; }
-.avatar {
-  width: 100px; height: 100px;
-  border-radius: 50%; object-fit: cover;
-  border: 1px solid rgba(255,255,255,0.15);
-  box-shadow: 0 0 15px rgba(176, 108, 255, 0.2);
-  animation: float-avatar 5s ease-in-out infinite;
+/* Шапка карточки: Аватарка слева, текст справа */
+.header-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
 }
-@keyframes float-avatar {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-4px); }
+.avatar-wrap { position: relative; flex-shrink: 0; }
+.avatar {
+  width: 80px; height: 80px;
+  border-radius: 12px; /* Квадратная с мягкими углами */
+  object-fit: cover;
+  border: 1px solid rgba(255,255,255,0.2);
+  /* Убрали свечение, оставили жесткую тень */
+  box-shadow: 4px 4px 0px rgba(176, 108, 255, 0.3); 
 }
 .status-dot {
-  position: absolute; bottom: 4px; right: 4px;
-  width: 12px; height: 12px;
+  position: absolute; bottom: -4px; right: -4px;
+  width: 14px; height: 14px;
   border-radius: 50%; background: #10b981;
-  border: 2px solid #15151c;
+  border: 2px solid var(--bg);
+}
+.header-text { display: flex; flex-direction: column; gap: 4px; }
+.nick { font-size: 24px; font-weight: 500; color: #fff; letter-spacing: -0.5px; }
+.track { 
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--accent); opacity: 0.8; 
 }
 
 /* Текст */
-.nick { font-size: 22px; font-weight: 600; margin-bottom: 10px; color: #fff; }
-.bio { color: var(--muted); line-height: 1.5; font-size: 13px; margin-bottom: 24px; padding: 0 10px;}
+.bio { color: var(--muted); line-height: 1.6; font-size: 13px; margin-bottom: 24px; }
 
 /* Бейджи */
-.badges { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 28px; }
+.badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 24px; }
 .badge {
-  background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.06);
-  padding: 5px 10px;
-  border-radius: 4px; /* Квадратные */
-  font-size: 11px; font-weight: 500;
-  color: var(--muted);
+  background: transparent;
+  border-left: 2px solid var(--accent); /* Акцентная полоска слева */
+  padding: 4px 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--text);
+  background: rgba(255,255,255,0.02);
 }
 
-/* Кнопки */
-.links { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+/* Кнопки-ссылки */
+.links { display: flex; gap: 8px; flex-wrap: wrap; }
 .links a {
-  text-decoration: none; color: #fff;
-  background: transparent;
-  border: 1px solid rgba(255,255,255,0.1);
-  padding: 10px 16px;
-  border-radius: 6px;
-  font-weight: 500; font-size: 12px;
-  transition: all 0.2s ease;
+  text-decoration: none; color: var(--text);
+  font-family: 'JetBrains Mono', monospace; /* Моноширинный шрифт для кнопок */
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 8px 14px;
+  border-radius: 4px;
+  font-size: 12px;
+  transition: all 0.2s;
 }
 .links a:hover {
-  background: rgba(176, 108, 255, 0.1);
-  border-color: rgba(176, 108, 255, 0.3);
-  transform: translateY(-1px);
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
 }
 
-/* Трек и Футер */
-.track { margin-top: 24px; font-size: 10px; color: rgba(255,255,255,0.3); text-transform: uppercase; letter-spacing: 1px;}
+/* Футер */
 .footer {
-  display: flex; justify-content: center; align-items: center;
-  margin-top: 24px; padding-top: 16px;
-  border-top: 1px solid rgba(255,255,255,0.05);
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 32px; padding-top: 16px;
+  border-top: 1px dashed rgba(255,255,255,0.1); /* Пунктирная линия вместо сплошной */
+  font-family: 'JetBrains Mono', monospace;
 }
-.location { color: var(--accent); font-size: 10px; letter-spacing: 2px; font-weight: 600; opacity: 0.6; }
+.location { color: var(--accent); font-size: 10px; font-weight: 600; }
+.build { color: rgba(255,255,255,0.2); font-size: 9px; }
 
 /* Кнопка музыки */
 .music-btn {
   position: fixed; top: 20px; right: 20px;
-  width: 36px; height: 36px;
-  border-radius: 6px; /* Квадратная */
-  border: 1px solid rgba(255,255,255,0.08);
-  background: rgba(15, 15, 20, 0.5);
+  width: 32px; height: 32px;
+  border-radius: 4px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(15, 15, 20, 0.6);
   backdrop-filter: blur(10px);
-  color: var(--text); font-size: 14px;
+  color: var(--text); font-size: 12px;
   cursor: pointer; z-index: 10;
   transition: all 0.2s;
 }
-.music-btn:hover { background: rgba(255,255,255,0.05); }
+.music-btn:hover { background: rgba(255,255,255,0.1); }
 .music-btn.hidden { opacity: 0; pointer-events: none; }
