@@ -4,6 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Artilya</title>
+  
+  <!-- Подключение шрифта Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -13,18 +19,18 @@
 
   <!-- музыка -->
   <audio id="bgMusic">
-    <source src="Two Door Cinema Club - Undercover Martyn (mp3cut.net).mp3" type="audio/mpeg">
+    <source src="music.mp3" type="audio/mpeg">
   </audio>
 
-  <!-- ЭКРАН ВХОДА (запускает музыку) -->
+  <!-- ЭКРАН ВХОДА -->
   <div id="enterScreen" class="enter-screen">
-    <p>click to enter...</p>
+    <p>click to enter</p>
   </div>
 
-  <!-- кнопка музыки (появится после входа) -->
+  <!-- кнопка музыки -->
   <button id="musicBtn" class="music-btn hidden" title="Two Door Cinema Club — Undercover Martyn">🔇</button>
 
-  <!-- карточка (скрыта до клика) -->
+  <!-- КАРТОЧКА ПРОФИЛЯ -->
   <main class="profile hidden" id="profileCard">
 
     <div class="avatar-wrap">
@@ -35,27 +41,23 @@
     <h1 class="nick">Artilya</h1>
 
     <p class="bio">
-      I'm studying to become a nuclear engineer. I love co-op games
+      I'm studying to become a nuclear engineer. I love co-op games.
     </p>
 
     <div class="badges">
-      <span class="badge"> Moscow</span>
-      <span class="badge"> 17 лет</span>
-      <span class="badge"> Online 16:00–24:00 MSK</span>
+      <span class="badge">Moscow</span>
+      <span class="badge">17 y.o.</span>
+      <span class="badge">16:00–24:00 MSK</span>
     </div>
 
-    <!-- ССЫЛКИ -->
     <div class="links">
-      <!-- ⬅️ ЗАМЕНИ твой_ник на свой Telegram -->
-      <a href="https://t.me/Artilya2009" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://t.me/твой_ник" target="_blank" rel="noopener">Telegram</a>
       <a href="https://steamcommunity.com/profiles/76561199473811185/" target="_blank" rel="noopener">Steam</a>
       <a href="https://discord.com/users/872774259007684628" target="_blank" rel="noopener">Discord</a>
     </div>
 
-    <!-- название трека -->
-    <p class="track">🎵 Two Door Cinema Club — Undercover Martyn</p>
+    <p class="track">Two Door Cinema Club — Undercover Martyn</p>
 
-    <!-- низ карточки -->
     <div class="footer">
       <span class="location">[RU] Moscow</span>
     </div>
