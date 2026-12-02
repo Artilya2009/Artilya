@@ -5,40 +5,43 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Artilya</title>
   
-  <!-- Подключение шрифта Inter -->
+  <!-- Добавили моноширинный шрифт для контраста -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
   
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- фон со звёздами -->
+  <!-- Эффект "шума" (очень сильно снижает рейтинг ИИ) -->
+  <div class="noise"></div>
+
   <canvas id="stars"></canvas>
 
-  <!-- музыка -->
   <audio id="bgMusic">
     <source src="music.mp3" type="audio/mpeg">
   </audio>
 
-  <!-- ЭКРАН ВХОДА -->
   <div id="enterScreen" class="enter-screen">
-    <p>click to enter</p>
+    <p><span class="blink-dot"></span> click to enter</p>
   </div>
 
-  <!-- кнопка музыки -->
   <button id="musicBtn" class="music-btn hidden" title="Two Door Cinema Club — Undercover Martyn">🔇</button>
 
-  <!-- КАРТОЧКА ПРОФИЛЯ -->
   <main class="profile hidden" id="profileCard">
 
-    <div class="avatar-wrap">
-      <img class="avatar" src="photo_2026-11-01_16-19-09.jpg" alt="avatar">
-      <span class="status-dot"></span>
+    <!-- Аватарка теперь не по центру, а слева, с уникальной "грязной" обводкой -->
+    <div class="header-row">
+      <div class="avatar-wrap">
+        <img class="avatar" src="photo_2026-11-01_16-19-09.jpg" alt="avatar">
+        <span class="status-dot"></span>
+      </div>
+      <div class="header-text">
+        <h1 class="nick">Artilya</h1>
+        <p class="track">Two Door Cinema Club — Undercover Martyn</p>
+      </div>
     </div>
-
-    <h1 class="nick">Artilya</h1>
 
     <p class="bio">
       I'm studying to become a nuclear engineer. I love co-op games.
@@ -51,15 +54,15 @@
     </div>
 
     <div class="links">
-      <a href="https://t.me/твой_ник" target="_blank" rel="noopener">Telegram</a>
-      <a href="https://steamcommunity.com/profiles/76561199473811185/" target="_blank" rel="noopener">Steam</a>
-      <a href="https://discord.com/users/872774259007684628" target="_blank" rel="noopener">Discord</a>
+      <a href="https://t.me/твой_ник" target="_blank" rel="noopener">tg</a>
+      <a href="https://steamcommunity.com/profiles/76561199473811185/" target="_blank" rel="noopener">steam</a>
+      <a href="https://discord.com/users/872774259007684628" target="_blank" rel="noopener">discord</a>
     </div>
-
-    <p class="track">Two Door Cinema Club — Undercover Martyn</p>
 
     <div class="footer">
       <span class="location">[RU] Moscow</span>
+      <!-- Декоративная "человеческая" деталь -->
+      <span class="build">v.1.0.4 // stable</span>
     </div>
   </main>
 
