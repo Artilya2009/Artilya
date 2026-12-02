@@ -19,7 +19,6 @@ body {
   position: relative;
 }
 
-/* Эффект пленочного шума */
 .noise {
   position: fixed;
   inset: 0;
@@ -49,7 +48,6 @@ body::after  { background: #2563eb; bottom: -30%; right: -10%; animation-delay: 
 
 #stars { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
 
-/* Экран входа */
 .enter-screen {
   position: fixed; inset: 0;
   display: flex; align-items: center; justify-content: center;
@@ -68,25 +66,21 @@ body::after  { background: #2563eb; bottom: -30%; right: -10%; animation-delay: 
 .enter-screen.hide { opacity: 0; pointer-events: none; }
 @keyframes blink { 0% { opacity: 0.2; } 100% { opacity: 1; } }
 
-/* Карточка: сделали углы менее идеальными, добавили жесткую тень */
 .profile {
   background: rgba(15, 15, 20, 0.5);
   backdrop-filter: blur(12px);
-  /* Асимметричные отступы */
   padding: 32px 28px 24px 28px;
   max-width: 420px; width: 90%;
   border-left: 2px solid rgba(255,255,255,0.1);
   border-bottom: 1px solid rgba(255,255,255,0.05);
-  /* Скошенные углы вместо идеального радиуса */
   border-radius: 4px 16px 4px 16px; 
   box-shadow: 10px 10px 30px rgba(0,0,0,0.6);
   transition: opacity 0.5s ease, transform 0.5s ease;
   position: relative; z-index: 5;
-  text-align: left; /* Выравнивание по левому краю, а не по центру! */
+  text-align: left;
 }
 .profile.hidden { opacity: 0; transform: translateY(15px); pointer-events: none; }
 
-/* Шапка карточки: Аватарка слева, текст справа */
 .header-row {
   display: flex;
   align-items: center;
@@ -96,10 +90,9 @@ body::after  { background: #2563eb; bottom: -30%; right: -10%; animation-delay: 
 .avatar-wrap { position: relative; flex-shrink: 0; }
 .avatar {
   width: 80px; height: 80px;
-  border-radius: 12px; /* Квадратная с мягкими углами */
+  border-radius: 12px;
   object-fit: cover;
   border: 1px solid rgba(255,255,255,0.2);
-  /* Убрали свечение, оставили жесткую тень */
   box-shadow: 4px 4px 0px rgba(176, 108, 255, 0.3); 
 }
 .status-dot {
@@ -115,25 +108,22 @@ body::after  { background: #2563eb; bottom: -30%; right: -10%; animation-delay: 
   font-size: 10px; color: var(--accent); opacity: 0.8; 
 }
 
-/* Текст */
 .bio { color: var(--muted); line-height: 1.6; font-size: 13px; margin-bottom: 24px; }
 
-/* Бейджи */
 .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 24px; }
 .badge {
   background: transparent;
-  border-left: 2px solid var(--accent); /* Акцентная полоска слева */
+  border-left: 2px solid var(--accent);
   padding: 4px 8px;
   font-family: 'JetBrains Mono', monospace;
   font-size: 10px; color: var(--text);
   background: rgba(255,255,255,0.02);
 }
 
-/* Кнопки-ссылки */
 .links { display: flex; gap: 8px; flex-wrap: wrap; }
 .links a {
   text-decoration: none; color: var(--text);
-  font-family: 'JetBrains Mono', monospace; /* Моноширинный шрифт для кнопок */
+  font-family: 'JetBrains Mono', monospace;
   background: rgba(255,255,255,0.03);
   border: 1px solid rgba(255,255,255,0.08);
   padding: 8px 14px;
@@ -147,17 +137,15 @@ body::after  { background: #2563eb; bottom: -30%; right: -10%; animation-delay: 
   border-color: var(--text);
 }
 
-/* Футер */
 .footer {
   display: flex; justify-content: space-between; align-items: center;
   margin-top: 32px; padding-top: 16px;
-  border-top: 1px dashed rgba(255,255,255,0.1); /* Пунктирная линия вместо сплошной */
+  border-top: 1px dashed rgba(255,255,255,0.1);
   font-family: 'JetBrains Mono', monospace;
 }
 .location { color: var(--accent); font-size: 10px; font-weight: 600; }
 .build { color: rgba(255,255,255,0.2); font-size: 9px; }
 
-/* Кнопка музыки */
 .music-btn {
   position: fixed; top: 20px; right: 20px;
   width: 32px; height: 32px;
@@ -171,3 +159,15 @@ body::after  { background: #2563eb; bottom: -30%; right: -10%; animation-delay: 
 }
 .music-btn:hover { background: rgba(255,255,255,0.1); }
 .music-btn.hidden { opacity: 0; pointer-events: none; }
+
+/* АДАПТИВ ДЛЯ ТЕЛЕФОНОВ (сохраняем дизайн, просто уменьшаем отступы) */
+@media (max-width: 480px) {
+  .profile {
+    padding: 24px 20px;
+    width: 92%;
+  }
+  .header-row { gap: 12px; }
+  .nick { font-size: 22px; }
+  .badges { margin-bottom: 20px; }
+  .footer { margin-top: 24px; }
+}
