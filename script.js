@@ -11,7 +11,7 @@ enterScreen.addEventListener('click', () => {
   music.play().then(() => {
     playing = true;
     musicBtn.textContent = '🔊';
-  }).catch(err => console.log(err));
+  }).catch(err => console.log("Ошибка музыки:", err));
 
   enterScreen.classList.add('hide');
   profileCard.classList.remove('hidden');
